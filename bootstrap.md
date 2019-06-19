@@ -12,13 +12,9 @@ You need to install these JARs to $JAVA_HOME/jre/lib/security/ If that doesn't w
 
 You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 
-**IDE of your choice** - I like [IntelliJ](https://www.jetbrains.com/idea/). Note: To get IntelliJ and Play to play nicely together, you'll need [sbt-idea](https://github.com/mpeltonen/sbt-idea). Follow the instructions on [this page](https://github.com/Sage-Bionetworks/BridgePF/wiki/IntelliJ-Play-Integration-Instructions) to get things working.
+**IDE of your choice** - I like [IntelliJ](https://www.jetbrains.com/idea/). Another popular choice is Eclipse.
 
-Another popular choice is Eclipse.
-
-**[Play Framework](https://www.playframework.com/)** - Currently needed to run Bridge Server. There is no installer. You just download the ZIP file and unzip it to wherever you want to install it. Also add it to your PATH so you can run activator from the command-line and add the following to your env vars
-
-SBT_OPTS="-Xmx2000M -Xss2M -XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled"
+**Maven** - This is the build system we use. Simplest way to install it is to install [MacPorts](http://www.macports.org/), and then run "sudo port install maven" to install.
 
 **Redis** - Used by Bridge Server as a cache. _Mac:_ "sudo port install redis". Type "redis-server" to start.
 
@@ -31,9 +27,9 @@ SBT_OPTS="-Xmx2000M -Xss2M -XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled
 
 ### Initial Setup
 
-Checkout the BridgePF project from GitHub, either using "git clone" or by going through your IDE.
+Checkout the BridgeServer2 project from GitHub, either using "git clone" or by going through your IDE.
 
-Before Bridge will run, you will need a local `~/.bridge/bridge-server.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `conf/bridge.conf` file for all the properties that are going to need to be created and set.
+Before Bridge will run, you will need a local `~/BridgeServer2.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `src/main/resources/BridgeServer2.conf` file for all the properties that are going to need to be created and set.
 
 You'll also need to add the following 3 config lines:
 
@@ -210,18 +206,14 @@ To use MySQL auth locally, you'll need to create the following tables in your DB
       INDEX `secrets_idx` (`accountId`, `type`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
-### Running BridgePF
+### Running Bridge
 
-Go to your BridgePF directory and run "activator compile" to make sure everything is set up properly. To run unit tests, "activator test" (this will take 20-30 min).
-
-Before running Bridge Server, make sure redis is running (see section above). Then, run "activator run", then browse to http://localhost:9000/ to load the server.
-
-_NOTE:_ "activator test" is needed to bootstrap your DynamoDB tables. For whatever reason, "activator run" won't do this. See https://sagebionetworks.jira.com/browse/BRIDGE-1646 Workaround: You can run "activator test" just until all DDB tables are created, then stop the tests. (Or just wait until the tests are finished.)
+Before running Bridge Server, make sure redis is running (see section above). Then, run "mvn spring-boot:run". This will take about a minute to launch the server and to bootstrap DynamoDB tables.
 
 _NOTE:_ The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in US West (N Virginia).
 
 ### Debugging
 
-Run "activator -jvm-debug 9999 run"
+Run `mvn spring-boot:run -Drun.jvmArguments="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005"`
 
-This will start the Bridge server running on port 9000 with remote debugging on port 9999. For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). To send raw HTTP requests, use curl, wget, or a tool like [Postman](https://www.getpostman.com/).
+This will start the Bridge server running on port 9000 with remote debugging on port 5005 (the default debugging port in most IDEs). For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). To send raw HTTP requests, use curl, wget, or a tool like [Postman](https://www.getpostman.com/).
