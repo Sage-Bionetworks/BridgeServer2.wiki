@@ -6,7 +6,7 @@ This doc will also contain code links if you want to follow along in the code to
 
 # Testing Uploads with HTTP Requests
 
-1. Create a consented user account as per https://github.com/Sage-Bionetworks/BridgeServer2/wiki/Creating-Accounts#creating-consented-participants
+1. If needed, create a consented user account as per https://github.com/Sage-Bionetworks/BridgeServer2/wiki/Creating-Accounts#creating-consented-participants
 
 2. Find file legacy-survey-encrypted in [Integration Tests](https://github.com/Sage-Bionetworks/BridgeIntegrationTests/tree/develop/src/test/resources/upload-test/local).
 
@@ -34,6 +34,28 @@ This doc will also contain code links if you want to follow along in the code to
 When you've completed these steps, you'll have uploaded some test data to Bridge. Knowing how to do this will be useful for testing upload stuff end to end. If you find yourself uploading a lot of test data (which is likely), feel free to write a script to simplify the process.
 
 To create your own upload, you'll need to know how to zip, encrypt, and find the MD5 hash of your file. This is a little bit trickier to do from the commandline. For a Java example, see [ExportTest.java](https://github.com/Sage-Bionetworks/BridgeExporterIntegrationTests/blob/02d2143ec9373e24c9c4b6342187a7644350cf21/src/test/java/org/sagebionetworks/bridge/exporter/integration/ExportTest.java#L586)
+
+# Testing the Health Data Submission API
+
+1. If needed, create a consented user account as per https://github.com/Sage-Bionetworks/BridgeServer2/wiki/Creating-Accounts#creating-consented-participants
+
+2. Submit Health Data to Bridge [Entry Point](https://github.com/Sage-Bionetworks/BridgeServer2/blob/develop/src/main/java/org/sagebionetworks/bridge/spring/controllers/HealthDataController.java#L84)
+    ```
+    POST http://localhost:9000/v3/healthdata
+    {
+      "appVersion":"version 1.0.0, build 2",
+      "createdOn":"2018-08-25T15:34:13.084+0900",
+      "phoneInfo":"MacBook Air (11-inch, Early 2015); OS X 10.10.5",
+      "schemaId":"legacy-survey",
+      "schemaRevision":1,
+      "data":{
+        "AAA":["Yes"],
+        "BBB":["fencing", "running", 3]
+      }
+    }
+    ```
+
+    This will synchronously process the submitted health data and return the processed health data, with the record ID, status, and parsed fields (if any). The health data record will also be persisted in DynamoDB as an entry in local-(username)-HealthDataRecord3.
 
 # Upload Documentation
 
