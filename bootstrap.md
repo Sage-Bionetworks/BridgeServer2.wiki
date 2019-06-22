@@ -85,7 +85,7 @@ To use MySQL auth locally, you'll need to create the following tables in your DB
       `modifiedOn` BIGINT NOT NULL,
       `firstName` VARCHAR(255) NULL,
       `lastName` VARCHAR(255) NULL,
-      `passwordAlgorithm` ENUM('STORMPATH_HMAC_SHA_256', 'BCRYPT', 'PBKDF2_HMAC_SHA_256') NULL,
+      `passwordAlgorithm` ENUM('STORMPATH_HMAC_SHA_256', 'BCRYPT', 'PBKDF2_HMAC_SHA_256', 'STORMPATH_PBKDF2_DOUBLE_HASH') NULL,
       `passwordHash` VARCHAR(255) NULL,
       `passwordModifiedOn` BIGINT NOT NULL,
       `status` ENUM('DISABLED', 'ENABLED', 'UNVERIFIED') NOT NULL DEFAULT 'UNVERIFIED',
