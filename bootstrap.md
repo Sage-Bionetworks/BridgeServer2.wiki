@@ -206,6 +206,21 @@ To use MySQL auth locally, you'll need to create the following tables in your DB
       INDEX `secrets_idx` (`accountId`, `type`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+    CREATE TABLE `Templates` (
+      `guid` varchar(60) NOT NULL,
+      `studyId` varchar(255) NOT NULL,
+      `templateType` enum('EMAIL_ACCOUNT_EXISTS','EMAIL_APP_INSTALL_LINK','EMAIL_RESET_PASSWORD','EMAIL_SIGN_IN',    'EMAIL_SIGNED_CONSENT','EMAIL_VERIFY_EMAIL','SMS_ACCOUNT_EXISTS','SMS_APP_INSTALL_LINK','SMS_PHONE_SIGN_IN',    'SMS_RESET_PASSWORD','SMS_SIGNED_CONSENT','SMS_VERIFY_PHONE') NOT NULL,
+      `name` varchar(255) DEFAULT NULL,
+      `description` text,
+      `createdOn` bigint(20) unsigned DEFAULT NULL,
+      `modifiedOn` bigint(20) unsigned DEFAULT NULL,
+      `publishedCreatedOn` bigint(20) unsigned DEFAULT NULL,
+      `deleted` tinyint(1) NOT NULL DEFAULT '0',
+      `version` int(10) unsigned NOT NULL,
+      PRIMARY KEY (`guid`),
+      KEY `type_set_idx` (`studyId`,`templateType`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 ### Running Bridge
 
 Before running Bridge Server, make sure redis is running (see section above). Then, run "mvn spring-boot:run". This will take about a minute to launch the server and to bootstrap DynamoDB tables.
