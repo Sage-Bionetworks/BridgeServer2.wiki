@@ -27,7 +27,7 @@ You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 
 ### Initial Setup
 
-In your MySQL Workbench or an equivalent tool, run the command `CREATE DATABASE BridgePF`.
+In your MySQL Workbench or an equivalent tool, run the command `CREATE DATABASE BridgeDB`.
 
 Checkout the BridgeServer2 project from GitHub, either using "git clone" or by going through your IDE.
 
@@ -38,6 +38,17 @@ You'll also need to add the following 3 config lines:
     hibernate.connection.password = your password here
     hibernate.connection.url = jdbc:mysql://localhost:3306/your-db-name-here
     hibernate.connection.username = your username here
+
+Finally, you will need to add the following credentials to the *.conf file. The exact values do not matter for local installations, as long as they are copied over to your `~/bridge-sdk.properties` file where you will configure some test accounts for the Bridge server integration tests. Just note the admin account as you will need it to access the system:
+
+    admin.email
+    admin.password
+
+    api.developer.email
+    api.developer.password
+
+    shared.developer.email
+    shared.developer.password
 
 ### Bootstrap SQL Database
 
