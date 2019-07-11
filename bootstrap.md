@@ -27,6 +27,8 @@ You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 
 ### Initial Setup
 
+In your MySQL Workbench or an equivalent tool, run the command `CREATE DATABASE BridgePF`.
+
 Checkout the BridgeServer2 project from GitHub, either using "git clone" or by going through your IDE.
 
 Before Bridge will run, you will need a local `~/BridgeServer2.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `src/main/resources/BridgeServer2.conf` file for all the properties that are going to need to be created and set.
