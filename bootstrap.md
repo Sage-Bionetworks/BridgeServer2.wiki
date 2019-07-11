@@ -50,6 +50,8 @@ Finally, you will need to add the following three accounts to your `~/BridgeServ
     shared.developer.email = your-value-here
     shared.developer.password = your-value-here
 
+**You cannot reuse an email address for the admin and API accounts.** Use a trick like myname**+developer**@email.com if you need a different address for the same email account.
+
 ### Running Bridge
 
 Before running Bridge Server, make sure redis is running (see section above). Then, run "mvn spring-boot:run". This will take about a minute to launch the server and to bootstrap DynamoDB tables and MySQL tables.
