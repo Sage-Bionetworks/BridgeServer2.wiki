@@ -41,24 +41,20 @@ You'll also need to add the following 3 config lines:
 
 Finally, you will need to add the following credentials to the *.conf file. The exact values do not matter for local installations, as long as they are copied over to your `~/bridge-sdk.properties` file where you will configure some test accounts for the Bridge server integration tests. Just note the admin account as you will need it to access the system:
 
-    admin.email
-    admin.password
+    admin.email = your-value-here
+    admin.password = your-value-here
 
-    api.developer.email
-    api.developer.password
+    api.developer.email = your-value-here
+    api.developer.password = your-value-here
 
-    shared.developer.email
-    shared.developer.password
-
-### Bootstrap SQL Database
-
-TODO: We may need on first set-up to create the BridgeDB database. After this, Liquibase will create the necessary tables from BridgeServer2 on start-up. Janae to test.
+    shared.developer.email = your-value-here
+    shared.developer.password = your-value-here
 
 ### Running Bridge
 
-Before running Bridge Server, make sure redis is running (see section above). Then, run "mvn spring-boot:run". This will take about a minute to launch the server and to bootstrap DynamoDB tables.
+Before running Bridge Server, make sure redis is running (see section above). Then, run "mvn spring-boot:run". This will take about a minute to launch the server and to bootstrap DynamoDB tables and MySQL tables.
 
-_NOTE:_ The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in US West (N Virginia).
+_NOTE:_ If this step fails, you may not be able to run it again until you've resolved your problem, and deleted any records created in your Dynamo `Study`, `StudyConsent1` and `Subpopulation` tables. You may also need to clear your Redis cache, depending on how far you proceeded before encountering an error. The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in US West (N Virginia).
 
 ### Debugging
 
