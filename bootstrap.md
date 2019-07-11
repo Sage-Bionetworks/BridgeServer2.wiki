@@ -50,7 +50,7 @@ Finally, you will need to add the following three accounts to your `~/BridgeServ
     shared.developer.email = your-value-here
     shared.developer.password = your-value-here
 
-**You cannot reuse an email address for the admin and API accounts.** Use a trick like myname**+developer**@email.com if you need a different address for the same email account.
+**You cannot reuse an email address for the admin and API accounts.** Use a trick like myname+developer@email.com if you need a different address for the same email account.
 
 ### Running Bridge
 
