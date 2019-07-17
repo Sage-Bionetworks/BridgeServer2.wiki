@@ -44,7 +44,7 @@ Finally, you will need to add the following bootstrap account to your `~/BridgeS
     admin.email = your-value-here
     admin.password = your-value-here
 
-The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment.
+The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
 
 If you want to run the `BridgeIntegrationTests` repo against the server, you must also put the same properties with the same credentials in your `~/bridge-sdk.properties` file. That configuration file will be read by the integration tests to use your bootstrap account and create all the necessary users for the tests. 
 
