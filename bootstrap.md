@@ -39,18 +39,10 @@ You'll also need to add the following 3 config lines:
     hibernate.connection.url = jdbc:mysql://localhost:3306/your-db-name-here
     hibernate.connection.username = your username here
 
-Finally, you will need to add the following three accounts to your `~/BridgeServer2.conf` file. The email addresses and passwords can be any values, but you must control the email addresses so you can verify the accounts. These accounts are used to access the system initially, but they should also be copied over to your `~/bridge-sdk.properties` file. The Bridge integration tests need these three accounts to run successfully against your local instance. **If you are starting Bridge in a public/production environment, you should delete these accounts once you have proper credentials created for system admins.**
+Finally, you will need to add the following bootstrap account to your `~/BridgeServer2.conf` file. If you want to run the `BridgeIntegrationTests` repo against the server, you must also put the same credentials under the same properties in the `~/bridge-sdk.properties` file. The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment.
 
     admin.email = your-value-here
     admin.password = your-value-here
-
-    api.developer.email = your-value-here
-    api.developer.password = your-value-here
-
-    shared.developer.email = your-value-here
-    shared.developer.password = your-value-here
-
-**You cannot reuse an email address for the admin and API accounts.** Use a trick like myname+developer@email.com if you need a different address for the same email account.
 
 ### Running Bridge
 
