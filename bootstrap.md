@@ -33,16 +33,23 @@ Checkout the BridgeServer2 project from GitHub, either using "git clone" or by g
 
 Before Bridge will run, you will need a local `~/BridgeServer2.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `src/main/resources/BridgeServer2.conf` file for all the properties that are going to need to be created and set.
 
-You'll also need to add the following 3 config lines:
+You'll need to add the following 3 config lines:
 
     hibernate.connection.password = your password here
     hibernate.connection.url = jdbc:mysql://localhost:3306/your-db-name-here
     hibernate.connection.username = your username here
 
-Finally, you will need to add the following bootstrap account to your `~/BridgeServer2.conf` file. 
+You will need to add the following bootstrap account to your `~/BridgeServer2.conf` file. 
 
     admin.email = your-value-here
     admin.password = your-value-here
+
+If you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client that has been registered with Synapse to authenticate using your Synapse account:
+
+    synapse.oauth.client.id = your-value-here
+    synapse.oauth.client.secret = your-value-here
+
+Synapse OAuth clients have already been registered for the three environments in which the Bridge Study Manager runs (`127.0.0.1`, note that 'localhost' cannot be registered with Synapse; `research-staging.sagebridge.org`; and `staging.sagebridge.org`). The client ID and secret for each of these environments are in the Bridge Shared folder of LastPass (see the "Synapse OAuth Client for Bridge Study Manager" entries). Finally, note that you must still create a Bridge account in each study, and associate it to your Synapse user ID, in order to be able to sign in via Synapse to work with that study.
 
 The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
 
