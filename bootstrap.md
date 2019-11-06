@@ -44,14 +44,14 @@ You will need to add the following bootstrap account to your `~/BridgeServer2.co
     admin.email = your-value-here
     admin.password = your-value-here
 
-If you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client credentials for the client that has been registered with Synapse:
+The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
+
+Finally, if you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client credentials for the client that has been registered with Synapse:
 
     synapse.oauth.client.id = your-value-here
     synapse.oauth.client.secret = your-value-here
 
-Synapse OAuth clients have already been registered for the three environments in which the Bridge Study Manager runs (`127.0.0.1`, note that 'localhost' cannot be registered with Synapse; `research-staging.sagebridge.org`; and `staging.sagebridge.org`). The client ID and secret for each of these environments are in the Bridge Shared folder of LastPass (see the "Synapse OAuth Client for Bridge Study Manager" entries). Finally, note that you must still create a Bridge account in each study, and associate it to your Synapse user ID, in order to be able to sign in via Synapse to work with that study.
-
-The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
+Synapse OAuth clients have already been registered for the three environments in which the Bridge Study Manager runs (`127.0.0.1`, note that 'localhost' cannot be registered with Synapse; `research-staging.sagebridge.org`; and `staging.sagebridge.org`). The client ID and secret for each of these environments are in the Bridge Shared folder of LastPass (see the "Synapse OAuth Client for Bridge Study Manager" entries). **NOTE** that you must still create a Bridge account in each study, and associate it to your Synapse user ID, in order to be able to sign in via Synapse to work with that study. So before you delete the bootstrap user, you will want to sign in to the bootstrap study and create that account with full admin permissions.
 
 If you want to run the `BridgeIntegrationTests` repo against the server, you must also put the same properties with the same credentials in your `~/bridge-sdk.properties` file. That configuration file will be read by the integration tests to use your bootstrap account and create all the necessary users for the tests. 
 
