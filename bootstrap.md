@@ -44,7 +44,7 @@ You will need to add the following bootstrap account to your `~/BridgeServer2.co
     admin.email = your-value-here
     admin.password = your-value-here
 
-The account will be created when the system is first bootstrapped so you can access it. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
+The account will be created when the system is first bootstrapped so you can access it. Because it is an admin account in the bootstrap `API` study, it can be used to create other studies and to switch into those studies using specific administrative APIs in order to create bootstrap users in *those* studies. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
 
 Finally, if you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client credentials for the client that has been registered with Synapse:
 
