@@ -44,7 +44,7 @@ You will need to add the following bootstrap account to your `~/BridgeServer2.co
     admin.email = your-value-here
     admin.password = your-value-here
 
-If you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client that has been registered with Synapse to authenticate using your Synapse account:
+If you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client credentials for the client that has been registered with Synapse:
 
     synapse.oauth.client.id = your-value-here
     synapse.oauth.client.secret = your-value-here
