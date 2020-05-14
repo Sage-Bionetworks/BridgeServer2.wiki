@@ -41,10 +41,18 @@ You'll need to add the following 3 config lines:
 
 You will need to add the following bootstrap account to your `~/BridgeServer2.conf` file. 
 
-    admin.email = your-value-here
-    admin.password = your-value-here
+    admin.email = your.email@sagebase.org
+    admin.password = any password
+    
+    api.developer.email = your.email+developer@sagebase.org
+    api.developer.password = any password
+    
+    shared.developer.email = your.email+developer@sagebase.org
+    shared.developer.password = any password
 
-The account will be created when the system is first bootstrapped so you can access it. Because it is an admin account in the bootstrap `API` study, it can be used to create other studies and to switch into those studies using specific administrative APIs in order to create bootstrap users in *those* studies. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
+Where "your.email" is whatever your Sage email address (or your email address from your org if you're outside of Sage). The passwords can be any password, and since this is for your local test server, it can be something silly like "password1" for test purposes. (_**NOTE:**_ Do not put production data or personal health data on your local test server.)
+
+These accounts will be created when the system is first bootstrapped so you can access it. Because it is an admin account in the bootstrap `API` study, it can be used to create other studies and to switch into those studies using specific administrative APIs in order to create bootstrap users in *those* studies. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
 
 Finally, if you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client credentials for the client that has been registered with Synapse:
 
