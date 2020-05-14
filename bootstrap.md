@@ -18,7 +18,7 @@ You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 
 **Redis** - Used by Bridge Server as a cache. _Mac:_ "sudo port install redis". Type "redis-server" to start.
 
-**[MySQL Server](https://dev.mysql.com/downloads/mysql/)** - For local testing of SQL stuff. The alternative is to spin up an Amazon RDS instance.
+**[MySQL Server](https://dev.mysql.com/downloads/mysql/)** - For local testing of SQL stuff. The alternative is to spin up an Amazon RDS instance. (_IMPORTANT:_ Bridge only supports up to MySQL 5.7, because AWS Aurora only supports up to 5.7. You mau need to click through to Archives in the download page to find a compatible version of MySQL.)
 * Note the username and password on install.
 * To launch on OS X, go to System Preferences, MySQL, click Start MySQL Server. (Optionally, check/uncheck Automatically Start MySQL Server on Startup.)
 * MySQL CLI comes with MySQL Server. To use, add /usr/local/mysql/bin to path. To connect, run "mysql -u (username) -p".
