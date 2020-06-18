@@ -12,6 +12,9 @@ You need to install these JARs to $JAVA_HOME/jre/lib/security/ If that doesn't w
 
 You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 
+> Note: Now the Unlimited Cryptography was enabled by default in the JDK after java version 1.8.0_161.\
+See the link: [JDK 8u161 Update Notes](http://www.oracle.com/technetwork/java/javase/8u161-relnotes-4021379.html#JDK-8170157)
+
 **IDE of your choice** - I like [IntelliJ](https://www.jetbrains.com/idea/). Another popular choice is Eclipse.
 
 **Maven** - This is the build system we use. Simplest way to install it is to install [MacPorts](http://www.macports.org/), and then run "sudo port install maven" to install.
@@ -22,7 +25,14 @@ You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 * Note the username and password on install.
 * To launch on OS X, go to System Preferences, MySQL, click Start MySQL Server. (Optionally, check/uncheck Automatically Start MySQL Server on Startup.)
 * MySQL CLI comes with MySQL Server. To use, add /usr/local/mysql/bin to path. To connect, run "mysql -u (username) -p".
-* On your first connect, you'll need to reset your password with "SET PASSWORD FOR '(username)'@'localhost' = PASSWORD('(new password)');"
+* On your first connect, you'll need to reset your password with 
+
+      SET PASSWORD FOR '(username)'@'localhost' = PASSWORD('(new password)');
+
+  or if it doesn't work, use
+
+      ALTER USER '(username)'@'localhost' IDENTIFIED BY '(new password)';
+
 * Optionally install [MySQL Workbench](https://dev.mysql.com/downloads/workbench/), a GUI for MySQL.
 
 ### Initial Setup
