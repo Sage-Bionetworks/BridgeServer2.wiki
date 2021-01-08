@@ -21,7 +21,7 @@ See the link: [JDK 8u161 Update Notes](http://www.oracle.com/technetwork/java/ja
 
 **Redis** - Used by Bridge Server as a cache. _Mac:_ "sudo port install redis". Type "redis-server" to start.
 
-**[MySQL Server](https://dev.mysql.com/downloads/mysql/)** - For local testing of SQL stuff. The alternative is to spin up an Amazon RDS instance. (_IMPORTANT:_ Bridge only supports up to MySQL 5.7, because AWS Aurora only supports up to 5.7. You mau need to click through to Archives in the download page to find a compatible version of MySQL.)
+**[MySQL Server](https://dev.mysql.com/downloads/mysql/)** - For local testing of SQL stuff. The alternative is to spin up an Amazon RDS instance. (_IMPORTANT:_ Bridge only supports up to MySQL 5.7, because AWS Aurora only supports up to 5.7. You mau need to click through to Archives in the download page to find a compatible version of MySQL.) (Note: Newer versions of OS X may fail to open the MySQL installer because Apple cannot verify the developer. As long as you downloaded the file from the MySQL website, this app should be safe to install. To override OS X, see [the instructions here](https://support.apple.com/en-us/HT202491).)
 * Note the username and password on install.
 * To launch on OS X, go to System Preferences, MySQL, click Start MySQL Server. (Optionally, check/uncheck Automatically Start MySQL Server on Startup.)
 * MySQL CLI comes with MySQL Server. To use, add /usr/local/mysql/bin to path. To connect, run "mysql -u (username) -p".
