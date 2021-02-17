@@ -7,7 +7,7 @@ When you [bootstrap] Bridge for the first time, it will create a test study, but
 1. Using an HTTP tool such as [Postman](https://www.getpostman.com/), make a `POST /v3/auth/signUp` to Bridge server:
 
         {
-          "study":"api",
+          "app":"api",
           "email":"bridge-admin@example.com",
           "password":"n0t_a_r3al_p@ssword"
         }
@@ -29,7 +29,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 1. Using an HTTP tool such as [Postman](https://www.getpostman.com/), sign in to your Bridge Server with your admin account. This can be done using `POST /v3/auth/signIn`:
 
         {
-          "study":"api",
+          "app":"api",
           "email":"bridge-admin@example.com",
           "password":"n0t_a_r3al_p@ssword"
         }
@@ -39,7 +39,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 2. Then make the following request as a `POST /v3/studies/other-study/users`:
 
         {
-          "study":"other-study",
+          "app":"other-study",
           "email":"other-account@example.com",
           "roles":["DEVELOPER"]
         }
@@ -52,7 +52,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 3. This creates the user, but they will have no password. You will need to send a password reset request. This can be done by making a request to Bridge using `POST /v3/auth/requestResetPassword`:
 
         {
-          "study":"other-study",
+          "app":"other-study",
           "email":"other-account@example.com"
         }
 
@@ -65,7 +65,7 @@ This step is primarily useful when a dev creates a test user for testing purpose
 1. Using an HTTP tool such as [Postman](https://www.getpostman.com/), make a `POST /v3/auth/signUp` to Bridge server:
 
         {
-          "study":"api",
+          "app":"api",
           "email":"example@example.com",
           "password":"n0t_a_r3al_p@ssword"
         }
@@ -75,7 +75,7 @@ This step is primarily useful when a dev creates a test user for testing purpose
 3. Sign in to Bridge server by making a `POST /v3/auth/signIn` request:
 
         {
-          "study":"api",
+          "app":"api",
           "email":"example@example.com",
           "password":"n0t_a_r3al_p@ssword"
         }
