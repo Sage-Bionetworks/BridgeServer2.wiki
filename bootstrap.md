@@ -89,3 +89,23 @@ _NOTE:_ If this step fails, you may not be able to run it again until you've res
 Run `mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"`
 
 This will start the Bridge server running on port 9000 with remote debugging on port 5005 (the default debugging port in most IDEs). For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). To send raw HTTP requests, use curl, wget, or a tool like [Postman](https://www.getpostman.com/).
+
+### Troubleshooting
+
+**My unit tests take a very long time.** There is a known issue in Java 8 where sometimes InetAddress.getLocalhost() takes a long time (5 seconds to a minute). The Maven Surefire test report generator calls this function in a loop. As a result, sometimes unit tests appear to take a very long time or appear to hang.
+
+To solve this, run `hostname` in your command prompt to get your hostname. Then edit your `/etc/hosts`. There should be two lines that look like
+
+```
+127.0.0.1  localhost
+::1        localhost
+```
+
+Append your hostname to the end of each of those lines. For example, if your hostname is Dwaynes-MacBook-Pro.local, then the updated lines should look like
+
+```
+127.0.0.1  localhost Dwaynes-MacBook-Pro.local
+::1        localhost Dwaynes-MacBook-Pro.local
+```
+
+[Source](https://stackoverflow.com/questions/39636792/jvm-takes-a-long-time-to-resolve-ip-address-for-localhost/39698914#39698914)
