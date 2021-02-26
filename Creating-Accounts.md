@@ -4,7 +4,7 @@ When you [bootstrap] Bridge for the first time, it will create a test study, but
 
 # Creating the initial admin account
 
-1. Using an HTTP tool such as [Postman](https://www.getpostman.com/), make a `POST /v3/auth/signUp` to Bridge server:
+1. Using an HTTP tool such as [Postman](https://www.postman.com/downloads/), make a `POST /v3/auth/signUp` to Bridge server:
 
         {
           "app":"api",
@@ -26,7 +26,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 
 # Creating privileged accounts
 
-1. Using an HTTP tool such as [Postman](https://www.getpostman.com/), sign in to your Bridge Server with your admin account. This can be done using `POST /v3/auth/signIn`:
+1. Using an HTTP tool such as [Postman](https://www.postman.com/downloads/), sign in to your Bridge Server with your admin account. This can be done using `POST /v3/auth/signIn`:
 
         {
           "app":"api",
@@ -62,7 +62,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 
 This step is primarily useful when a dev creates a test user for testing purposes. In the real world, sign-up and consent will be done through an app or a web portal.
 
-1. Using an HTTP tool such as [Postman](https://www.getpostman.com/), make a `POST /v3/auth/signUp` to Bridge server:
+1. Using an HTTP tool such as [Postman](https://www.postman.com/downloads/), make a `POST /v3/auth/signUp` to Bridge server:
 
         {
           "app":"api",
