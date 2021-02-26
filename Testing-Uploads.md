@@ -1,4 +1,4 @@
-You can either call Bridge through raw HTTP requests using an HTTP tool such as [Postman](https://www.getpostman.com/)
+You can either call Bridge through raw HTTP requests using an HTTP tool such as [Postman](https://www.postman.com/downloads/)
 
 Or you can write a script using Java. See [UploadTest.java](https://github.com/Sage-Bionetworks/BridgeIntegrationTests/blob/develop/src/test/java/org/sagebionetworks/bridge/sdk/integration/UploadTest.java) for an example.
 
