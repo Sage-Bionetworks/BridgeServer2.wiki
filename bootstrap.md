@@ -88,7 +88,7 @@ _NOTE:_ If this step fails, you may not be able to run it again until you've res
 
 Run `mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"`
 
-This will start the Bridge server running on port 9000 with remote debugging on port 5005 (the default debugging port in most IDEs). For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). To send raw HTTP requests, use curl, wget, or a tool like [Postman](https://www.getpostman.com/).
+This will start the Bridge server running on port 9000 with remote debugging on port 5005 (the default debugging port in most IDEs). For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). To send raw HTTP requests, use curl, wget, or a tool like [Postman](https://www.postman.com/downloads/).
 
 ### Troubleshooting
 
