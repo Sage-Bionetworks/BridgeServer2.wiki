@@ -36,7 +36,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 
     Note that this looks identical to the signUp request.
 
-2. Then make the following request as a `POST /v3/apps/other-app/users`:
+2. Then make the following request as a `POST /v1/apps/other-app/users`:
 
         {
           "appId":"other-app",
