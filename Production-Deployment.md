@@ -1,8 +1,9 @@
 # Validating the Development Branch
 
 1. Verify that the latest change in the develop branch successfully built in [Travis](https://app.travis-ci.com/github/Sage-Bionetworks/BridgeServer2). If not, wait for the build to complete. This may take up to 12 minutes.
-2. Open up your AWS console and browse to the Elastic Beanstalk environment `bridgeserver2-develop`. Verify that the deployment has finished. If not, wait for the deployment to finish. This may take a couple minutes after the Travis build completes.
-3. under construction
+2. Open up your AWS console and navigate to the Elastic Beanstalk environment `bridgeserver2-develop`. Verify that the deployment has finished. If not, wait for the deployment to finish. This may take a couple minutes after the Travis build completes.
+3. Navigate to [Jenkins](http://build-system.sagebase.org:8081/job/Bridge-Dev-Periodic/). (Note: You will need to use the VPN.) Log in and click Build Now. This will begin integration tests, which takes about 20 minutes.
+4. If the integration tests succeed, the development branch has been validated.
 
 # Creating a Release
 
@@ -29,3 +30,6 @@ Note: You should only push changes after they have been approved in the release 
 4. `get merge --ff-only release-20210818` - This merges your release to staging. The --ff-only ensures there are no unexpected changes in your staging branch.
 5. `git log` - Shows the state of your local repository. Briefly verify that the top (latest) change matches with the latest change in your release.
 6. `git push` - Pushes the merged changes back to GitHub.
+7. Validate staging using similar steps as described in Validating the Development Branch.
+
+Once staging is validated, you can push to Production following similar steps.
