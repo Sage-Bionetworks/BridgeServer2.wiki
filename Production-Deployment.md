@@ -30,6 +30,7 @@ Note: You should only push changes after they have been approved in the release 
 4. `get merge --ff-only release-20210818` - This merges your release to staging. The --ff-only ensures there are no unexpected changes in your staging branch.
 5. `git log` - Shows the state of your local repository. Briefly verify that the top (latest) change matches with the latest change in your release.
 6. `git push` - Pushes the merged changes back to GitHub.
-7. Validate staging using similar steps as described in Validating the Development Branch.
+7. If you have changes to the Integration tests, you should also merge those changes to Staging following the same steps as above.
+8. Validate staging using similar steps as described in Validating the Development Branch.
 
 Once staging is validated, you can push to Production following similar steps.
