@@ -31,7 +31,7 @@ Note: If Infra changes are needed, you should push out the Infra changes *before
 1. Go to a local repository dedicated to releases. This repository should be a separate repository locally that does not have ongoing work. As the release process does not need the developer fork, the local repository can be cloned directly from the Sage-Bionetworks remote repository `git clone https://github.com/Sage-Bionetworks/BridgePF.git [optional directory name]`.
 2. `git fetch origin tag release-20210818` - This fetches the specified tag from GitHub. (Replace release-20210818 with your release tag.)
 3. `git checkout uat` - This switches the branch to the staging (uat) branch.
-4. `get merge --ff-only release-20210818` - This merges your release to staging. The --ff-only ensures there are no unexpected changes in your staging branch.
+4. `git merge --ff-only release-20210818` - This merges your release to staging. The --ff-only ensures there are no unexpected changes in your staging branch.
 5. `git log` - Shows the state of your local repository. Briefly verify that the top (latest) change matches with the latest change in your release.
 6. `git push` - Pushes the merged changes back to GitHub.
 7. If you have changes to the Integration tests, you should also merge those changes to Staging following the same steps as above.
