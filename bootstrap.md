@@ -4,7 +4,7 @@ For an overview of Bridge, see https://developer.sagebridge.org/articles/overvie
 
 **git** - _Mac:_ There's already a git executable in /usr/bin. You'll need to run git once to initialize git and all the developer tools you'll need. _Linux:_ ???
 
-**[JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)** - This is pretty much required for all Java development. (_NOTE:_ Apparently this doesn't work in Java 11. We haven't tested this in Java 9+.)
+**[JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)** - This is pretty much required for all Java development. (_NOTE:_ Apparently this doesn't work in Java 11+. We haven't tested this in Java 9 or 10.) (_NOTE:_ Oracle no longer provides Java 8. You might need to install Open Java 8. One implementation is Amazon's Corretto. For more information, see below.)
 
 On a Mac, if you use Oracle Java, you need to install [Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html).
 
@@ -17,9 +17,15 @@ You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
 > Note: Now the Unlimited Cryptography was enabled by default in the JDK after java version 1.8.0_161.\
 See the link: [JDK 8u161 Update Notes](http://www.oracle.com/technetwork/java/javase/8u161-relnotes-4021379.html#JDK-8170157)
 
+**[Corretto 8](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/downloads-list.html)** - This is an Open Java implementation, since Oracle no longer provides an official Java 8 implementation.
+
+You may need to set your $JAVA_HOME to point to your Corretto installation. You can verify the correct version of Java by running `java -version` or `mvn -version` (see below).
+
+If you're still having problems, uninstall your Java browser plugin. The Java browser plugin is known to interfere with the JDK.
+
 **IDE of your choice** - I like [IntelliJ](https://www.jetbrains.com/idea/). Another popular choice is Eclipse.
 
-**Maven** - This is the build system we use. Simplest way to install it is to install [MacPorts](http://www.macports.org/), and then run "sudo port install maven" to install.
+**Maven** - This is the build system we use. Simplest way to install it is to install [MacPorts](http://www.macports.org/), and then run "sudo port install maven3" to install.
 
 **Redis** - Used by Bridge Server as a cache. _Mac:_ "sudo port install redis". Type "redis-server" to start.
 
