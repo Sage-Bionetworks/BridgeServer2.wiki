@@ -1,3 +1,5 @@
+For an overview of Bridge, see https://developer.sagebridge.org/articles/overview.html
+
 ### Install/Setup Software
 
 **git** - _Mac:_ There's already a git executable in /usr/bin. You'll need to run git once to initialize git and all the developer tools you'll need. _Linux:_ ???
