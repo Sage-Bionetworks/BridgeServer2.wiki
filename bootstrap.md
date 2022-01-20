@@ -90,7 +90,7 @@ Before running Bridge Server, make sure redis is running (see section above). Th
 
 You will know it's running when you see a message that says "Logging heartbeat..."
 
-_NOTE:_ If this step fails, you may not be able to run it again until you've resolved your problem, and deleted any records created in your Dynamo `Study`, `StudyConsent1` and `Subpopulation` tables. You may also need to clear your Redis cache, depending on how far you proceeded before encountering an error. The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in `us-east-1` (N Virginia).
+_NOTE:_ If this step fails, you may not be able to run it again until you've resolved your problem, and deleted any records created in your Dynamo `Study`, `StudyConsent1` and `Subpopulation` tables. The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in `us-east-1` (N Virginia). You may also need to clear your Redis cache (`redis-cli flushall`), depending on how far you proceeded before encountering an error. You may also need to drop all your MySQL database tables.
 
 ### Debugging
 
