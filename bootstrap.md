@@ -27,7 +27,7 @@ If you're still having problems, uninstall your Java browser plugin. The Java br
 
 **Maven** - This is the build system we use. Simplest way to install it is to install [MacPorts](http://www.macports.org/), and then run "sudo port install maven3" to install.
 
-**Redis** - Used by Bridge Server as a cache. _Mac:_ "sudo port install redis". Type "redis-server" to start.
+**Redis** - Used by Bridge Server as a cache. _Mac:_ "sudo port install redis". Type "redis-server" to start. This will start running in your current terminal window. You will need to switch to a new terminal window (or tab) to continue work.
 
 **[MySQL Server](https://dev.mysql.com/downloads/mysql/)** - For local testing of SQL stuff. The alternative is to spin up an Amazon RDS instance. (_IMPORTANT:_ Bridge only supports up to MySQL 5.7, because AWS Aurora only supports up to 5.7. You mau need to click through to Archives in the download page to find a compatible version of MySQL.) (Note: Newer versions of OS X may fail to open the MySQL installer because Apple cannot verify the developer. As long as you downloaded the file from the MySQL website, this app should be safe to install. To override OS X, see [the instructions here](https://support.apple.com/en-us/HT202491).)
 * Note the username and password on install.
@@ -47,7 +47,7 @@ If you're still having problems, uninstall your Java browser plugin. The Java br
 
 In your MySQL Workbench or an equivalent tool, run the command `CREATE DATABASE BridgeDB`.
 
-Checkout the BridgeServer2 project from GitHub, either using "git clone" or by going through your IDE.
+Create a fork of the BridgeServer2 project (using the Fork button in the upper right of the GitHubg page). Clone your fork of the BridgeServer2 project, either using "git clone" or by going through your IDE.
 
 Before Bridge will run, you will need a local `~/BridgeServer2.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `src/main/resources/BridgeServer2.conf` file for all the properties that are going to need to be created and set.
 
