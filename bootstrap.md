@@ -1,3 +1,5 @@
+_NOTE:_ Before cloning the contents of this repository, please see https://sagebionetworks.jira.com/wiki/spaces/IT/pages/802881544/Using+GitHub
+
 For an overview of Bridge, see https://developer.sagebridge.org/articles/overview.html
 
 ### Install/Setup Software
