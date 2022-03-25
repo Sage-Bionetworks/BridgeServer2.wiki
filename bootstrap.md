@@ -65,9 +65,9 @@ You will need to add the following bootstrap account to your `~/BridgeServer2.co
     admin.password = any password
     admin.synapse.user.id = you synapse user ##
 
-Where "your.email" is whatever your Sage email address (or your email address from your org if you're outside of Sage). You should also associate this account with a Synapse account that you control, so the admin account can switch between Bridge apps during the integration tests (an email/password account is not sufficient for this). 
+Where "your.email" is your Sage email address (or your email address from your org if you're outside of Sage). Using the Synapse user ID (which is a number), you will also associate this account with a Synapse account that you control. This is so the admin account can switch between Bridge apps during the integration tests (an email/password account is not sufficient for this). 
 
-Finally, you can define a password so you can access the system to set up OAuth initially, otherwise this bootstrap account will not work for the integration tests. The password can be anything since this is for your local test server only. However by default, passwords must meet the following criteria:
+Finally, you can define a password so you can access the system to set up OAuth initially, as this bootstrap admin account will not work for the integration tests until Bridge has information about the Synapse OAuth client (see instructions in the next step). The password can be anything since this is for your local test server only. However by default, passwords must meet the following criteria:
 
 * minimum 8 characters
 * at least one lowercase, uppercase, number, and symbol
