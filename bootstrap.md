@@ -65,12 +65,14 @@ You will need to add the following bootstrap account to your `~/BridgeServer2.co
     admin.password = any password
     admin.synapse.user.id = you synapse user ##
 
-Where "your.email" is whatever your Sage email address (or your email address from your org if you're outside of Sage). The passwords can be any password, and since this is for your local test server, it can be something silly like "Pass@word1" for test purposes. (_**NOTE:**_ Do not put production data or personal health data on your local test server.) Passwords must meet the following criteria:
+Where "your.email" is whatever your Sage email address (or your email address from your org if you're outside of Sage). You should also associate this account with a Synapse account that you control, so the admin account can switch between Bridge apps during the integration tests (an email/password account is not sufficient for this). 
+
+Finally, you can define a password so you can access the system to set up OAuth initially, otherwise this bootstrap account will not work for the integration tests. The password can be anything since this is for your local test server only. However by default, passwords must meet the following criteria:
 
 * minimum 8 characters
 * at least one lowercase, uppercase, number, and symbol
 
-Finally, you should associate this account with a Synapse account that you control, so the admin account can switch between Bridge apps during the integration tests (an email/password account is not sufficient for this). The account will be created when the system is first bootstrapped so you can access it. Because it is an admin account in the bootstrap `API` study, it can be used to create other apps and to switch into those apps using specific administrative APIs in order to create bootstrap users in *those* apps. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
+The account will be created when the system is first bootstrapped so you can access it. Because it is an admin account in the bootstrap `API` study, it can be used to create other apps and to switch into those apps using specific administrative APIs in order to create bootstrap users in *those* apps. You may choose to delete this account in a production environment once you have finished configuring administrative accounts.
 
 Finally, if you intend to run the Bridge Study Manager locally on 127.0.0.1, and you wish to sign in using your Synapse account, you will need to add the OAuth client credentials for the client that has been registered with Synapse:
 
