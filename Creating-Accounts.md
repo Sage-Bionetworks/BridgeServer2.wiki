@@ -26,6 +26,8 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 
 # Creating privileged accounts
 
+**NOTE: The steps below don't actually work, and there is no way to create privileged accounts in other apps on your local Bridge server right now.**
+
 1. Using an HTTP tool such as [Postman](https://www.postman.com/downloads/), sign in to your Bridge Server with your admin account. This can be done using `POST /v3/auth/signIn`:
 
         {
