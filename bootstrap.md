@@ -6,20 +6,7 @@ For an overview of Bridge, see https://developer.sagebridge.org/articles/overvie
 
 **git** - _Mac:_ There's already a git executable in /usr/bin. You'll need to run git once to initialize git and all the developer tools you'll need. _Linux:_ ???
 
-**[JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)** - This is pretty much required for all Java development. (_NOTE:_ Apparently this doesn't work in Java 11+. We haven't tested this in Java 9 or 10.) (_NOTE:_ Oracle no longer provides Java 8. You might need to install Open Java 8. One implementation is Amazon's Corretto. For more information, see below.)
-
-On a Mac, if you use Oracle Java, you need to install [Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html).
-
-You need to install these JARs to $JAVA_HOME/jre/lib/security/ If that doesn't work for you, you can search for the existing files at the root of your file system:
-
-    find . -name local_policy.jar
-
-You're replacing `local_policy.jar` and `US_export_policy.jar` in these folders.
-
-> Note: Now the Unlimited Cryptography was enabled by default in the JDK after java version 1.8.0_161.\
-See the link: [JDK 8u161 Update Notes](http://www.oracle.com/technetwork/java/javase/8u161-relnotes-4021379.html#JDK-8170157)
-
-**[Corretto 8](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/downloads-list.html)** - This is an Open Java implementation, since Oracle no longer provides an official Java 8 implementation.
+**[Corretto 8](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/downloads-list.html)** - This is an Open Java implementation, since Oracle no longer provides an official Java 8 implementation. Bridge doesn't currently work in Java 11+. (We haven't tested this in Java 9 or 10.)
 
 You may need to set your $JAVA_HOME to point to your Corretto installation. You can verify the correct version of Java by running `java -version` or `mvn -version` (see below).
 
@@ -49,7 +36,7 @@ If you're still having problems, uninstall your Java browser plugin. The Java br
 
 In your MySQL Workbench or an equivalent tool, run the command `CREATE DATABASE BridgeDB`.
 
-Create a fork of the BridgeServer2 project (using the Fork button in the upper right of the GitHubg page). Clone your fork of the BridgeServer2 project, either using "git clone" or by going through your IDE.
+Create a fork of the BridgeServer2 project (using the Fork button in the upper right of the GitHub page). Clone your fork of the BridgeServer2 project, either using "git clone" or by going through your IDE.
 
 Before Bridge will run, you will need a local `~/BridgeServer2.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `src/main/resources/BridgeServer2.conf` file for all the properties that are going to need to be created and set.
 
