@@ -32,11 +32,17 @@ If you're still having problems, uninstall your Java browser plugin. The Java br
 
 * Optionally install [MySQL Workbench](https://dev.mysql.com/downloads/workbench/), a GUI for MySQL.
 
+### Creating a Fork
+
+Create a fork of the BridgeServer2 project (using the Fork button in the upper right of the GitHub page). Clone your fork of the BridgeServer2 project, either using "git clone" or by going through your IDE.
+
+You'll want to create a remote of the main fork, so that you can easily update with changes from main. To do so, use the following git command fromt the root of your local BridgeServer2 project: `git remote add sage https://github.com/Sage-Bionetworks/BridgeServer2.git`
+
+To update from main, use: `git pull sage develop`
+
 ### Initial Setup
 
 In your MySQL Workbench or an equivalent tool, run the command `CREATE DATABASE BridgeDB`.
-
-Create a fork of the BridgeServer2 project (using the Fork button in the upper right of the GitHub page). Clone your fork of the BridgeServer2 project, either using "git clone" or by going through your IDE.
 
 Before Bridge will run, you will need a local `~/BridgeServer2.conf` file with the passwords to the services the application uses (AWS, Stormpath, etc.). This is not in version control. If you work for Sage, contact a team member to get the contents of this file. If you are developing externally, you will need to create accounts and API keys with these external services in order for Bridge to work. See the `src/main/resources/BridgeServer2.conf` file for all the properties that are going to need to be created and set.
 
@@ -52,7 +58,9 @@ You will need to add the following bootstrap account to your `~/BridgeServer2.co
     admin.password = any password
     admin.synapse.user.id = you synapse user ##
 
-Where "your.email" is your Sage email address (or your email address from your org if you're outside of Sage). Using the Synapse user ID (which is a number), you will also associate this account with a Synapse account that you control. This is so the admin account can switch between Bridge apps during the integration tests (an email/password account is not sufficient for this). 
+Where "your.email" is your Sage email address (or your email address from your org if you're outside of Sage). Using the Synapse user ID (which is a number), you will also associate this account with a Synapse account that you control. (If you work at Sage, ask your co-workers for the credentials for the shared test Synapse account.) This is so the admin account can switch between Bridge apps during the integration tests (an email/password account is not sufficient for this).
+
+#### Setting up Synapse OAuth
 
 Finally, you can define a password so you can access the system to set up OAuth initially, as this bootstrap admin account will not work for the integration tests until Bridge has information about the Synapse OAuth client (see instructions in the next step). The password can be anything since this is for your local test server only. However by default, passwords must meet the following criteria:
 
@@ -78,11 +86,33 @@ You will know it's running when you see a message that says "Logging heartbeat..
 
 _NOTE:_ If this step fails, you may not be able to run it again until you've resolved your problem, and deleted any records created in your Dynamo `Study`, `StudyConsent1` and `Subpopulation` tables. The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in `us-east-1` (N Virginia). You may also need to clear your Redis cache (`redis-cli flushall`), depending on how far you proceeded before encountering an error. You may also need to drop all your MySQL database tables.
 
-### Debugging
+### Testing Bridge
+
+The simplest way to test Bridge is to run the [Integration Tests](https://github.com/Sage-Bionetworks/BridgeIntegrationTests).
+
+Alternatively, you can send raw HTTP requests to localhost on port 9000. You can use curl, wget, or a tool like [Postman](https://www.postman.com/downloads/).
+
+#### Example HTTP Requests
+
+The following request will sign in to Bridge.
+
+POST http://localhost:9000/v3/auth/signIn
+
+    {
+      "appId":"api",
+      "email":"your.email@sagebase.org",
+      "password":"any password"
+    }
+
+Use the same password that you specified in your `~/BridgeServer2.conf`.
+
+If this request successfully authenticates, it will return a JSON blob with a "sessionToken" field. Pass this token into subsequent HTTP requests using the Bridge-Session header.
+
+#### Debugging
 
 Run `mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"`
 
-This will start the Bridge server running on port 9000 with remote debugging on port 5005 (the default debugging port in most IDEs). For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). To send raw HTTP requests, use curl, wget, or a tool like [Postman](https://www.postman.com/downloads/).
+This will start the Bridge server with remote debugging on port 5005 (the default debugging port in most IDEs). For examples of requests to send, see our [API docs](https://developer.sagebridge.org/articles/rest.html). (Note: Bridge still takes normal HTTP requests on port 9000.)
 
 ### Troubleshooting
 
