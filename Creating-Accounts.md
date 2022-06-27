@@ -26,8 +26,6 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 
 # Creating privileged accounts
 
-**NOTE: The steps below don't actually work, and there is no way to create privileged accounts in other apps on your local Bridge server right now.**
-
 1. Using an HTTP tool such as [Postman](https://www.postman.com/downloads/), sign in to your Bridge Server with your admin account. This can be done using `POST /v3/auth/signIn`:
 
         {
@@ -38,15 +36,14 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 
     Note that this looks identical to the signUp request.
 
-2. Then make the following request as a `POST /v1/apps/other-app/users`:
+2. Then make the following request as a `POST /v3/users`:
 
         {
-          "appId":"other-app",
           "email":"other-account@example.com",
-          "roles":["DEVELOPER"]
+          "roles":["WORKER"]
         }
 
-    again, substituting other-account@example.com with a real email address. Similarly, substitute "other-study" with the ID of the study you want to create the account in (or the same study as the current study).
+    again, substituting other-account@example.com with a real email address.
 
     Valid roles are ADMIN, DEVELOPER, RESEARCHER, TEST_USERS (note the plural), or WORKER.
 
@@ -54,7 +51,7 @@ Note: See https://sagebionetworks.jira.com/browse/BRIDGE-1999 for long-term plan
 3. This creates the user, but they will have no password. You will need to send a password reset request. This can be done by making a request to Bridge using `POST /v3/auth/requestResetPassword`:
 
         {
-          "appId":"other-app",
+          "appId":"api",
           "email":"other-account@example.com"
         }
 
