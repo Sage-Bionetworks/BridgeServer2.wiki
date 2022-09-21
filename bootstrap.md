@@ -1,3 +1,5 @@
+_TODO:_ The Build and Execution steps of [README.md](https://github.com/Sage-Bionetworks/BridgeServer2/blob/develop/README.md) are still relevant. We should incorporate that information into this doc and then replace README.md with a link to this doc.
+
 _NOTE:_ Before cloning the contents of this repository, please see https://sagebionetworks.jira.com/wiki/spaces/IT/pages/802881544/Using+GitHub
 
 For an overview of Bridge, see https://developer.sagebridge.org/articles/overview.html
