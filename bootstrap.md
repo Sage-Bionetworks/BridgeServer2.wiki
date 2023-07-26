@@ -84,7 +84,7 @@ If you want to run the `BridgeIntegrationTests` repo against the server, you mus
 
 Before running Bridge Server, make sure redis is running (see section above). Then, run "mvn spring-boot:run". This will take about a minute to launch the server and to bootstrap DynamoDB tables and MySQL tables.
 
-You will know it's running when you see a message that says "Logging heartbeat..."
+You will know it's running when you see a message that says "Logging heartbeat..." Another way to test if Bridge Server is running is by going to http://localhost:9000/v1/apps?summary=true This is one of the few URLs that doesn't require login or POST parameters, and it outputs some JSON that your browser can render, so you can see that Bridge is up and running and serving requests correctly.
 
 _NOTE:_ If this step fails, you may not be able to run it again until you've resolved your problem, and deleted any records created in your Dynamo `Study`, `StudyConsent1` and `Subpopulation` tables. The DDB bootstrapper will by default create your DynamoDB tables (and all other AWS resources) in `us-east-1` (N Virginia). You may also need to clear your Redis cache (`redis-cli flushall`), depending on how far you proceeded before encountering an error. You may also need to drop all your MySQL database tables.
 
